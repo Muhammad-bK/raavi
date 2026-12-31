@@ -1,0 +1,4 @@
+title: The Raavi Diaries
+permalink: /:title.html
+markdown: kramdown
+exclude: [README.md]

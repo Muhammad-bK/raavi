@@ -11,11 +11,23 @@
 <script defer src="./assets/site.js"></script>
 </head>
 <body>
+{% if page.home %}{% assign entry = site.posts.first %}{% else %}{% assign entry = page %}{% endif %}
 <header><div class="wrap bar">
 <a class="brand" href="./"><img src="./assets/mark.svg" width="36" height="36" alt="">The Raavi Diaries</a>
 <nav aria-label="Main"><a href="./" {% unless page.archive or page.about %}aria-current="page"{% endunless %}>Journal</a>
 <a href="./archive.html" {% if page.archive %}aria-current="page"{% endif %}>Archive</a>
 <a href="./about.html" {% if page.about %}aria-current="page"{% endif %}>About</a></nav>
+{% if entry.urdu_url or entry.english_url %}
+<div class="languages" role="group" aria-label="Reading language · زبان">
+{% if entry.lang == "ur" %}
+<a href=".{{ entry.english_url }}" lang="en" hreflang="en">English</a>
+<span lang="ur" dir="rtl" aria-current="true">اردو</span>
+{% else %}
+<span lang="en" aria-current="true">English</span>
+<a href=".{{ entry.urdu_url }}" lang="ur" dir="rtl" hreflang="ur" aria-label="اردو میں پڑھیں">اردو</a>
+{% endif %}
+</div>
+{% endif %}
 <button id="mode" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4 8.5 8.5 0 1 0 20 14Z"/></svg></button>
 </div></header>
 <main>
@@ -27,12 +39,9 @@
 {% if page.archive or page.about %}
 <section class="paper prose">{{ content }}</section>
 {% else %}
-{% if page.home %}{% assign entry = site.posts.first %}{% else %}{% assign entry = page %}{% endif %}
 <article class="paper"{% if entry.lang == "ur" %} lang="ur" dir="rtl"{% endif %}>
 <div class="meta">{% if entry.lang == "ur" %}<span>تحریر {{ entry.number }}</span><i></i><time>{{ entry.date_label }}</time>
-<a class="language" lang="en" hreflang="en" href=".{{ entry.english_url }}">English</a>
 {% else %}<span class="label">Entry {{ entry.number }}</span><i></i><time>{{ entry.date | date: "%d %B %Y" }}</time>
-{% if entry.urdu_url %}<a class="language" lang="ur" dir="rtl" hreflang="ur" href=".{{ entry.urdu_url }}">اردو</a>{% endif %}
 {% endif %}
 <button id="copy" aria-label="Copy entry link" title="Copy entry link" data-link=".{{ entry.url }}"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button><span role="status"></span></div>
 <h1><a href=".{{ entry.url }}">{{ entry.title | escape }}</a></h1>

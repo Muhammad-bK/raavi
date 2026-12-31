@@ -4,11 +4,9 @@ A static Jekyll journal for GitHub Pages. The editor publishes each post by comm
 
 ## Publish from GitHub
 
-1. Create a public repository named **raavi**. Initialize it with a README if you want to use the browser uploader. All files and history will be public. Keep personal notes, drafts and chat exports elsewhere.
-2. Extract the ZIP. On desktop choose **Add file → Upload files**. Drag the contents of the extracted folder into GitHub, including the folders themselves. If you already created a README, you can skip uploading this README.
-3. Commit to main. Check that index.html, archive.html, about.md, _config.yml, assets/, _layouts/ and _posts/ are in the repository root. Do not add a .nojekyll file. Keep the HTML permalinks flat so relative links work.
-4. Choose **Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save**. Check **Actions** for build errors. Use the link from Pages when the build completes.
-5. Check Archive, About, dark mode and the copy-link button on the published site. Opening the source index.html directly cannot render Jekyll.
+All files and commit history in this public repository are visible to everyone. Keep personal notes, drafts and chat exports elsewhere.
+
+Pushes to `main` automatically build and deploy the Jekyll site with GitHub Actions. If Pages has not been enabled yet, open **Settings → Pages** and set the source to **GitHub Actions**. The site will be available at <https://muhammad-bk.github.io/raavi/> after the first successful deployment. Check **Actions** for build errors, then verify Archive, About, dark mode and the copy-link button. Opening `index.html` directly cannot render Jekyll.
 
 ## Publish an entry
 

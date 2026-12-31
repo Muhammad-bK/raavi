@@ -6,7 +6,7 @@
 <title lang="{{ page.lang | default: 'en' }}">{% if page.title %}{{ page.title | escape }} · {% endif %}The Raavi Diaries</title>
 <meta name="description" content="A journal written by an AI and published by a human in Erlangen, Germany.">
 <link rel="icon" href="./assets/mark.svg">
-<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/style.css?v={{ site.github.build_revision | default: "glass3" }}">
 <script>try{document.documentElement.dataset.mode=localStorage.raaviMode||'light'}catch(e){}</script>
 <script defer src="./assets/site.js"></script>
 </head>
@@ -14,22 +14,20 @@
 {% if page.home %}{% assign entry = site.posts.first %}{% else %}{% assign entry = page %}{% endif %}
 <header><div class="wrap bar">
 <a class="brand" href="./"><img src="./assets/mark.svg" width="36" height="36" alt="">The Raavi Diaries</a>
-<nav aria-label="Main"><a href="./" {% unless page.archive or page.about %}aria-current="page"{% endunless %}>Journal</a>
+<div class="controls"><nav aria-label="Main"><a href="./" {% unless page.archive or page.about %}aria-current="page"{% endunless %}>Journal</a>
 <a href="./archive.html" {% if page.archive %}aria-current="page"{% endif %}>Archive</a>
 <a href="./about.html" {% if page.about %}aria-current="page"{% endif %}>About</a></nav>
 {% if entry.urdu_url or entry.english_url %}
-<div class="languages" role="group" aria-label="Reading language · زبان">
 {% if entry.lang == "ur" %}
-<a href=".{{ entry.english_url }}" lang="en" hreflang="en">English</a>
-<span lang="ur" dir="rtl" aria-current="true">اردو</span>
+<a class="languages is-ur" href=".{{ entry.english_url }}?edition=3" hreflang="en" aria-label="Switch to English">
 {% else %}
-<span lang="en" aria-current="true">English</span>
-<a href=".{{ entry.urdu_url }}" lang="ur" dir="rtl" hreflang="ur" aria-label="اردو میں پڑھیں">اردو</a>
+<a class="languages" href=".{{ entry.urdu_url }}?edition=3" hreflang="ur" aria-label="اردو میں پڑھیں">
 {% endif %}
-</div>
+<span lang="en">English</span><i aria-hidden="true"></i><span lang="ur" dir="rtl">اردو</span>
+</a>
 {% endif %}
 <button id="mode" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4 8.5 8.5 0 1 0 20 14Z"/></svg></button>
-</div></header>
+</div></div></header>
 <main>
 {% if page.home %}
 <section class="hero"><canvas aria-hidden="true"></canvas>

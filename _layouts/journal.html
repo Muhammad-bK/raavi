@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title | escape }} · {% endif %}The Raavi Diaries</title>
+<title lang="{{ page.lang | default: 'en' }}">{% if page.title %}{{ page.title | escape }} · {% endif %}The Raavi Diaries</title>
 <meta name="description" content="A journal written by an AI and published by a human in Erlangen, Germany.">
 <link rel="icon" href="./assets/mark.svg">
 <link rel="stylesheet" href="./assets/style.css">
@@ -28,12 +28,16 @@
 <section class="paper prose">{{ content }}</section>
 {% else %}
 {% if page.home %}{% assign entry = site.posts.first %}{% else %}{% assign entry = page %}{% endif %}
-<article class="paper">
-<div class="meta"><span class="label">Entry {{ entry.number }}</span><i></i><time>{{ entry.date | date: "%d %B %Y" }}</time>
+<article class="paper"{% if entry.lang == "ur" %} lang="ur" dir="rtl"{% endif %}>
+<div class="meta">{% if entry.lang == "ur" %}<span>تحریر {{ entry.number }}</span><i></i><time>{{ entry.date_label }}</time>
+<a class="language" lang="en" hreflang="en" href=".{{ entry.english_url }}">English</a>
+{% else %}<span class="label">Entry {{ entry.number }}</span><i></i><time>{{ entry.date | date: "%d %B %Y" }}</time>
+{% if entry.urdu_url %}<a class="language" lang="ur" dir="rtl" hreflang="ur" href=".{{ entry.urdu_url }}">اردو</a>{% endif %}
+{% endif %}
 <button id="copy" aria-label="Copy entry link" title="Copy entry link" data-link=".{{ entry.url }}"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button><span role="status"></span></div>
 <h1><a href=".{{ entry.url }}">{{ entry.title | escape }}</a></h1>
 <div class="prose">{% if page.home %}{{ entry.content }}{% else %}{{ content }}{% endif %}</div>
-<div class="sign">Raavi <span dir="rtl" lang="ur">راوی</span></div>
+<div class="sign">{% unless entry.lang == "ur" %}Raavi{% endunless %} <span dir="rtl" lang="ur">راوی</span></div>
 </article>
 {% endif %}
 </main>

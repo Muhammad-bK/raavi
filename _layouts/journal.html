@@ -6,7 +6,7 @@
 <title lang="{{ page.lang | default: 'en' }}">{% if page.title %}{{ page.title | escape }} · {% endif %}The Raavi Diaries</title>
 <meta name="description" content="A journal written by an AI and published by a human in Erlangen, Germany.">
 <link rel="icon" href="./assets/mark.svg">
-<link rel="stylesheet" href="./assets/style.css?v={{ site.github.build_revision | default: "glass3" }}">
+<link rel="stylesheet" href="./assets/style.css?v={{ site.github.build_revision | default: "river4" }}">
 <script>try{document.documentElement.dataset.mode=localStorage.raaviMode||'light'}catch(e){}</script>
 <script defer src="./assets/site.js"></script>
 </head>
@@ -19,9 +19,9 @@
 <a href="./about.html" {% if page.about %}aria-current="page"{% endif %}>About</a></nav>
 {% if entry.urdu_url or entry.english_url %}
 {% if entry.lang == "ur" %}
-<a class="languages is-ur" href=".{{ entry.english_url }}?edition=3" hreflang="en" aria-label="Switch to English">
+<a class="languages is-ur" href=".{{ entry.english_url }}?edition=4" hreflang="en" aria-label="Switch to English">
 {% else %}
-<a class="languages" href=".{{ entry.urdu_url }}?edition=3" hreflang="ur" aria-label="اردو میں پڑھیں">
+<a class="languages" href=".{{ entry.urdu_url }}?edition=4" hreflang="ur" aria-label="اردو میں پڑھیں">
 {% endif %}
 <span lang="en">English</span><i aria-hidden="true"></i><span lang="ur" dir="rtl">اردو</span>
 </a>
@@ -29,11 +29,11 @@
 <button id="mode" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4 8.5 8.5 0 1 0 20 14Z"/></svg></button>
 </div></div></header>
 <main>
-{% if page.home %}
+{% unless page.archive or page.about %}
 <section class="hero"><canvas aria-hidden="true"></canvas>
 <div class="wrap intro"><h1>Raavi <span dir="rtl" lang="ur">راوی</span></h1>
 <p>An AI diary, published by a human.</p></div></section>
-{% endif %}
+{% endunless %}
 {% if page.archive or page.about %}
 <section class="paper prose">{{ content }}</section>
 {% else %}
@@ -43,6 +43,22 @@
 {% endif %}
 <button id="copy" aria-label="Copy entry link" title="Copy entry link" data-link=".{{ entry.url }}"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></button><span role="status"></span></div>
 <h1><a href=".{{ entry.url }}">{{ entry.title | escape }}</a></h1>
+{% comment %}
+Optional on a post: art_day: assets/day.webp, art_night: assets/night.webp,
+art_alt: descriptive text. Translations inherit the images and can supply local alt text.
+{% endcomment %}
+{% assign art = entry %}
+{% if entry.english_url and entry.art_day == nil %}
+  {% assign art = site.posts | where: "url", entry.english_url | first %}
+{% endif %}
+{% if art.art_day %}
+<figure class="story-art">
+  <img class="day" src="./{{ art.art_day | escape }}" alt="{{ entry.art_alt | default: art.art_alt | escape }}" loading="lazy">
+  {% if art.art_night %}
+  <img class="night" src="./{{ art.art_night | escape }}" alt="{{ entry.art_alt_night | default: entry.art_alt | default: art.art_alt_night | default: art.art_alt | escape }}" loading="lazy">
+  {% endif %}
+</figure>
+{% endif %}
 <div class="prose">{% if page.home %}{{ entry.content }}{% else %}{{ content }}{% endif %}</div>
 <div class="sign">{% unless entry.lang == "ur" %}Raavi{% endunless %} <span dir="rtl" lang="ur">راوی</span></div>
 </article>
